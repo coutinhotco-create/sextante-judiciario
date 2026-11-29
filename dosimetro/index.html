@@ -1,1 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dosímetro Penal — Cálculo Trifásico e Unificação de Penas</title>
+  <meta name="description" content="Ferramenta de cálculo trifásico da pena privativa de liberdade e da pena de multa proporcional, com unificação pelas regras concursais do Código Penal brasileiro." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
 
+  <!-- ============================================================
+       CABEÇALHO
+       ============================================================ -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <div class="app-header__brand">
+        <h1 class="app-header__title">Dosímetro Penal</h1>
+        <p class="app-header__subtitle">
+          Cálculo trifásico individualizado e unificação de penas — Arts. 59 a 76 do CP
+        </p>
+      </div>
+      <nav class="app-header__actions" aria-label="Ações globais">
+        <button type="button" id="btn-add-crime" class="btn btn--primary">+ Adicionar Crime</button>
+        <button type="button" id="btn-clear-all" class="btn btn--danger">Limpar Tudo</button>
+        <button type="button" id="btn-open-saves" class="btn btn--ghost">Cálculos Salvos</button>
+        <button type="button" id="btn-export-pdf" class="btn btn--ghost">Exportar PDF</button>
+      </nav>
+    </div>
+    <div class="app-header__status" id="autosave-status" aria-live="polite"></div>
+  </header>
+
+  <!-- ============================================================
+       AVISO DIDÁTICO INICIAL
+       ============================================================ -->
+  <section class="notice notice--info" id="intro-notice">
+    <strong>Como usar:</strong> cadastre um ou mais crimes, preencha as três fases da dosimetria de cada um e, ao final, utilize o módulo de unificação para aplicar as regras do concurso de crimes (arts. 69 a 72 do CP). Os cálculos são salvos automaticamente no seu navegador.
+  </section>
+
+  <!-- ============================================================
+       LISTA DE CRIMES
+       ============================================================ -->
+  <main class="app-main">
+    <section id="crimes-container" aria-label="Crimes cadastrados"></section>
+
+    <p id="empty-state" class="empty-state">
+      Nenhum crime cadastrado. Clique em <strong>“+ Adicionar Crime”</strong> para começar.
+    </p>
+
+    <!-- ============================================================
+         MÓDULO DE UNIFICAÇÃO
+         ============================================================ -->
+    <section id="unification-section" class="unification" aria-label="Unificação de penas">
+      <div class="unification__header">
+        <h2>Unificação das Penas (Concurso de Crimes)</h2>
+        <button type="button" id="btn-add-group" class="btn btn--primary">+ Criar Grupo de Unificação</button>
+      </div>
+      <p class="unification__hint">
+        Crie grupos, selecione os crimes (ou resultados de grupos anteriores) e escolha o regime concursal.
+        Os grupos podem ser aninhados livremente; a árvore abaixo é colapsável.
+      </p>
+      <div id="unification-tree" class="unification__tree"></div>
+      <div id="unification-total" class="unification__total" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <!-- ============================================================
+       RODAPÉ
+       ============================================================ -->
+  <footer class="app-footer">
+    <p>
+      Dosímetro Penal — ferramenta de apoio à dosimetria. Não substitui a fundamentação judicial.
+      Referências: CP (arts. 59 a 76), Lei 11.343/2006 (art. 42), Súmula 231 do STJ,
+      Temas 1.154 e 1.241 do STJ, Jurisprudência em Teses do STJ e GT de Dosimetria do CNJ.
+    </p>
+  </footer>
+
+  <!-- ============================================================
+       MODAL: CÁLCULOS SALVOS
+       ============================================================ -->
+  <div id="modal-saves" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-saves-title">
+      <div class="modal__header">
+        <h2 id="modal-saves-title">Cálculos Salvos</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Fechar">×</button>
+      </div>
+      <div class="modal__body">
+        <div class="saves__toolbar">
+          <input type="text" id="save-name-input" class="input" placeholder="Nome do cálculo (ex.: Processo 0001234-56.2024)" />
+          <button type="button" id="btn-save-current" class="btn btn--primary">Salvar Cálculo Atual</button>
+          <button type="button" id="btn-export-json" class="btn btn--ghost">Exportar JSON</button>
+          <label class="btn btn--ghost file-label">
+            Importar JSON
+            <input type="file" id="input-import-json" accept="application/json" hidden />
+          </label>
+        </div>
+        <ul id="saves-list" class="saves__list"></ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       MODAL: EXPORTAÇÃO PDF
+       ============================================================ -->
+  <div id="modal-export" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-export-title">
+      <div class="modal__header">
+        <h2 id="modal-export-title">Exportar PDF</h2>
+        <button type="button" class="modal__close" data-close-modal aria-label="Fechar">×</button>
+      </div>
+      <div class="modal__body">
+        <p>Escolha o conteúdo a ser gerado no PDF:</p>
+        <label class="radio-line"><input type="radio" name="export-scope" value="extrato" checked /> Somente Extrato para Sentença</label>
+        <label class="radio-line"><input type="radio" name="export-scope" value="memoria" /> Somente Memória de Cálculo</label>
+        <label class="radio-line"><input type="radio" name="export-scope" value="ambos" /> Ambos (Extrato + Memória)</label>
+        <div class="modal__actions">
+          <button type="button" id="btn-do-print" class="btn btn--primary">Gerar PDF (Imprimir)</button>
+          <button type="button" class="btn btn--ghost" data-close-modal>Cancelar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============================================================
+       ÁREA OCULTA DE IMPRESSÃO (preenchida dinamicamente pelo JS)
+       ============================================================ -->
+  <div id="print-area" class="print-area" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
