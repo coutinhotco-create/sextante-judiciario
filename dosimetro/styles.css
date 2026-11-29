@@ -1,1 +1,389 @@
+/* ============================================================
+   DOSÍMETRO PENAL — styles.css
+   Design institucional forense, responsivo desktop/tablet.
+   ============================================================ */
 
+/* ---------- Variáveis ---------- */
+:root {
+  --color-bg: #f4f2ee;
+  --color-surface: #ffffff;
+  --color-surface-alt: #faf9f7;
+  --color-border: #d8d3c8;
+  --color-border-strong: #b8b0a0;
+  --color-text: #2b2a26;
+  --color-text-muted: #6b675f;
+  --color-primary: #1f3a5f;
+  --color-primary-hover: #162c48;
+  --color-primary-soft: #e6ecf3;
+  --color-danger: #8a2c2c;
+  --color-danger-hover: #6e2222;
+  --color-success: #2f6b3a;
+  --color-warning: #8a6a1c;
+  --color-warning-bg: #fbf3dc;
+  --color-info-bg: #e8eef5;
+  --color-info-border: #b9c9dc;
+  --color-trava: #8a2c2c;
+  --color-trava-bg: #f7e6e6;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px rgba(0,0,0,.06);
+  --shadow-md: 0 2px 8px rgba(0,0,0,.08);
+
+  --font-body: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+}
+
+/* ---------- Reset ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { font-size: 16px; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+}
+h1, h2, h3, h4 { margin: 0 0 .5em; font-weight: 600; line-height: 1.25; }
+p { margin: 0 0 .75em; }
+button { font: inherit; cursor: pointer; }
+input, select, textarea { font: inherit; }
+
+/* ---------- Cabeçalho ---------- */
+.app-header {
+  background: var(--color-primary);
+  color: #fff;
+  padding: 1rem 1.5rem .75rem;
+  box-shadow: var(--shadow-md);
+}
+.app-header__inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.app-header__title { font-size: 1.5rem; margin: 0; letter-spacing: .02em; }
+.app-header__subtitle { margin: 0; font-size: .85rem; opacity: .85; }
+.app-header__actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.app-header__status {
+  max-width: 1200px; margin: .5rem auto 0;
+  font-size: .75rem; opacity: .8; min-height: 1em; text-align: right;
+}
+
+/* ---------- Botões ---------- */
+.btn {
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  padding: .5rem .9rem;
+  font-size: .875rem;
+  font-weight: 500;
+  transition: background .15s, color .15s, border-color .15s;
+  display: inline-flex;
+  align-items: center;
+  gap: .35rem;
+  white-space: nowrap;
+}
+.btn--primary { background: #fff; color: var(--color-primary); border-color: #fff; }
+.btn--primary:hover { background: var(--color-primary-soft); }
+.btn--ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,.45); }
+.btn--ghost:hover { background: rgba(255,255,255,.12); }
+.btn--danger { background: var(--color-danger); color: #fff; border-color: var(--color-danger); }
+.btn--danger:hover { background: var(--color-danger-hover); }
+.btn--soft { background: var(--color-primary-soft); color: var(--color-primary); border-color: var(--color-primary-soft); }
+.btn--soft:hover { background: #d6e0ea; }
+.btn--tiny { padding: .25rem .5rem; font-size: .75rem; }
+
+/* ---------- Avisos ---------- */
+.notice {
+  border: 1px solid var(--color-info-border);
+  background: var(--color-info-bg);
+  color: #22354a;
+  padding: .75rem 1rem;
+  border-radius: var(--radius-md);
+  max-width: 1200px;
+  margin: 1rem auto;
+  font-size: .875rem;
+}
+.notice--warning {
+  background: var(--color-warning-bg);
+  border-color: #e3cf8a;
+  color: #5a4512;
+}
+.notice--trava {
+  background: var(--color-trava-bg);
+  border-color: #e0b3b3;
+  color: var(--color-trava);
+}
+
+/* ---------- Main ---------- */
+.app-main { max-width: 1200px; margin: 0 auto; padding: 0 1rem 2rem; }
+.empty-state {
+  text-align: center; color: var(--color-text-muted);
+  padding: 2rem 0; font-style: italic;
+}
+
+/* ---------- Card de Crime ---------- */
+.crime-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  margin-bottom: 1.5rem;
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+.crime-card__header {
+  display: flex; align-items: center; gap: .75rem;
+  padding: .75rem 1rem;
+  background: var(--color-surface-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+.crime-card__title { flex: 1; font-size: 1.05rem; margin: 0; }
+.crime-card__badge {
+  font-size: .7rem; padding: .15rem .5rem; border-radius: 999px;
+  background: var(--color-primary-soft); color: var(--color-primary);
+  font-weight: 600; letter-spacing: .03em;
+}
+.crime-card__body { padding: 1rem; }
+
+/* ---------- Formulários ---------- */
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: .75rem;
+  margin-bottom: 1rem;
+}
+.field { display: flex; flex-direction: column; gap: .25rem; }
+.field label { font-size: .8rem; font-weight: 600; color: var(--color-text-muted); }
+.input, select {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  padding: .4rem .55rem;
+  background: #fff;
+  color: var(--color-text);
+  font-size: .9rem;
+  width: 100%;
+}
+.input:focus, select:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.input--num { text-align: right; font-family: var(--font-mono); }
+.checkbox-line { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
+.radio-line { display: flex; align-items: center; gap: .5rem; font-size: .9rem; padding: .25rem 0; }
+
+/* ---------- Accordion de fases ---------- */
+.phase {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  margin-bottom: .75rem;
+  overflow: hidden;
+}
+.phase__header {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .6rem .85rem;
+  background: var(--color-primary-soft);
+  cursor: pointer;
+  user-select: none;
+  border: none;
+  width: 100%;
+  text-align: left;
+  font-weight: 600;
+  color: var(--color-primary);
+  font-size: .9rem;
+}
+.phase__header:hover { background: #d6e0ea; }
+.phase__header .chev { transition: transform .2s; display: inline-block; }
+.phase[data-open="true"] .phase__header .chev { transform: rotate(90deg); }
+.phase__body { padding: .85rem; display: none; }
+.phase[data-open="true"] .phase__body { display: block; }
+
+/* ---------- Linha de vetor / circunstância ---------- */
+.vector-row {
+  display: grid;
+  grid-template-columns: 2fr 1.1fr 1.1fr 1.4fr;
+  gap: .5rem;
+  align-items: center;
+  padding: .4rem 0;
+  border-bottom: 1px dashed var(--color-border);
+  font-size: .85rem;
+}
+.vector-row:last-child { border-bottom: none; }
+.vector-row__name { font-weight: 500; }
+.vector-row__select { min-width: 0; }
+.vector-row__frac { display: flex; gap: .25rem; align-items: center; }
+.vector-row__frac input { width: 55px; text-align: right; }
+.vector-row__result {
+  font-family: var(--font-mono);
+  font-size: .8rem;
+  color: var(--color-success);
+  text-align: right;
+}
+.vector-row__result--neg { color: var(--color-danger); }
+
+/* ---------- Multa / dias-multa ---------- */
+.multa-block {
+  border-top: 1px solid var(--color-border);
+  margin-top: .75rem;
+  padding-top: .75rem;
+}
+
+/* ---------- Resultado consolidado do crime ---------- */
+.crime-result {
+  margin-top: 1rem;
+  padding: .75rem 1rem;
+  background: var(--color-surface-alt);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  font-size: .9rem;
+}
+.crime-result h4 { margin: 0 0 .35rem; font-size: .85rem; color: var(--color-primary); }
+.crime-result__row {
+  display: flex; justify-content: space-between;
+  padding: .15rem 0;
+  font-family: var(--font-mono);
+  font-size: .85rem;
+}
+.crime-result__row strong { font-family: var(--font-body); }
+
+/* ---------- Unificação ---------- */
+.unification {
+  background: var(--color-surface);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.25rem;
+  margin-top: 2rem;
+}
+.unification__header {
+  display: flex; flex-wrap: wrap; gap: .5rem;
+  align-items: center; justify-content: space-between;
+  margin-bottom: .5rem;
+}
+.unification__hint { font-size: .85rem; color: var(--color-text-muted); }
+.unification__tree { margin: 1rem 0; }
+.unification__total {
+  padding: .75rem 1rem;
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  font-size: 1rem;
+}
+.unification__total:empty { display: none; }
+.unification__total strong { font-size: 1.15rem; }
+
+.group-node {
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  margin-bottom: .75rem;
+  background: var(--color-surface-alt);
+}
+.group-node__header {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .75rem;
+  background: var(--color-primary-soft);
+  border-bottom: 1px solid var(--color-border);
+  font-size: .85rem;
+  font-weight: 600;
+}
+.group-node__header .grow { flex: 1; }
+.group-node__body { padding: .75rem; font-size: .85rem; }
+.group-node__children { padding-left: 1.25rem; border-left: 2px dashed var(--color-border-strong); margin-top: .5rem; }
+.group-node__result {
+  margin-top: .5rem; padding: .5rem .75rem;
+  background: #fff; border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm); font-family: var(--font-mono); font-size: .8rem;
+}
+.group-node__result .row { display: flex; justify-content: space-between; }
+
+/* ---------- Modal ---------- */
+.modal {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+}
+.modal[hidden] { display: none; }
+.modal__backdrop {
+  position: absolute; inset: 0;
+  background: rgba(0,0,0,.45);
+}
+.modal__dialog {
+  position: relative;
+  background: #fff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  width: min(600px, 92vw);
+  max-height: 88vh;
+  display: flex; flex-direction: column;
+}
+.modal__header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: .85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+.modal__header h2 { margin: 0; font-size: 1.05rem; }
+.modal__close {
+  background: none; border: none; font-size: 1.5rem; line-height: 1;
+  color: var(--color-text-muted); padding: 0 .25rem;
+}
+.modal__body { padding: 1rem; overflow-y: auto; }
+.modal__actions { display: flex; gap: .5rem; justify-content: flex-end; margin-top: 1rem; }
+
+/* ---------- Lista de salvos ---------- */
+.saves__toolbar {
+  display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem;
+}
+.saves__toolbar .input { flex: 1 1 220px; }
+.file-label { cursor: pointer; }
+.saves__list { list-style: none; padding: 0; margin: 0; }
+.saves__item {
+  display: flex; align-items: center; gap: .5rem;
+  padding: .5rem .75rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  margin-bottom: .5rem;
+  font-size: .85rem;
+}
+.saves__item .grow { flex: 1; }
+.saves__item time { font-size: .75rem; color: var(--color-text-muted); }
+
+/* ---------- Rodapé ---------- */
+.app-footer {
+  max-width: 1200px; margin: 2rem auto 0; padding: 1rem;
+  font-size: .75rem; color: var(--color-text-muted);
+  border-top: 1px solid var(--color-border);
+  text-align: center;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 720px) {
+  .vector-row { grid-template-columns: 1fr; gap: .25rem; }
+  .vector-row__result { text-align: left; }
+  .app-header__title { font-size: 1.25rem; }
+}
+
+/* ============================================================
+   IMPRESSÃO (PDF)
+   ============================================================ */
+.print-area { display: none; }
+
+@media print {
+  body { background: #fff; }
+  .app-header, .app-main, .app-footer, .notice, .modal { display: none !important; }
+  .print-area {
+    display: block !important;
+    font-family: "Times New Roman", Georgia, serif;
+    font-size: 11pt;
+    color: #000;
+    padding: 0;
+  }
+  .print-area h1 { font-size: 14pt; margin: 0 0 .5em; border-bottom: 1px solid #000; padding-bottom: .25em; }
+  .print-area h2 { font-size: 12pt; margin: 1em 0 .5em; }
+  .print-area h3 { font-size: 11pt; margin: .75em 0 .35em; }
+  .print-area p { margin: 0 0 .5em; text-align: justify; }
+  .print-area ul, .print-area ol { margin: .25em 0 .75em 1.25em; padding: 0; }
+  .print-area li { margin-bottom: .2em; }
+  .print-area table { width: 100%; border-collapse: collapse; margin: .5em 0; font-size: 10pt; }
+  .print-area th, .print-area td { border: 1px solid #444; padding: .25em .4em; text-align: left; vertical-align: top; }
+  .print-area th { background: #eee; }
+  .print-area .page-break { page-break-before: always; }
+  .print-area .signature { margin-top: 2em; text-align: center; }
+}
